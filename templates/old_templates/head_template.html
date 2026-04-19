@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block head %}
+{% if request.session.get('refresh_token') %}
+<div>
+    <div align="right" class="w3-container w3-margin">
+        <form action="/logout" method="post">
+            <div class="row">
+                <button type="submit">Выйти</button>
+            </div>
+        </form>
+    {% else %}
+    <form action="/login" method="get">
+        <input value={{request.url}} name="back_url" hidden>
+        <div align="right" class="w3-container">
+            <p>
+                <button formtarget="_blank" type="submit">Войти с помощью KN ID</button>
+            </p>
+        </div>
+    </form>
+    </div>
+
+</div>
+{% endif %}
+{% endblock %}
+{% block error %}
+{% if errors %}
+<div class="w3-pale-empty w3-container">
+    <div class="w3-panel w3-pale-red" id="error">
+        <h3>Ошибка</h3>
+        {% for error in errors %}
+        <p>{{error.get('text')}}</p>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

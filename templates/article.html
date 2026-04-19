@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<script>
+    function sendPost(ths) {
+        art_id = ths.name
+        fetch('/api/article/journal', {
+    method: 'post',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      "art_id" : art_id
+    }),
+})
+
+    }
+</script>
+<h2 style=
+            "position: fixed;
+            left: 50%;
+            transform: translatex(-50%);
+            top: 0px;">
+    Номенклатура изделий
+</h2>
+<div class="table-container">
+    <form method="get">
+        <button type="submit" name="find">Найти</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>Добавить запись в журнал БД</th>
+                    <th>art_id</th>
+                    <th>art_ver_id</th>
+                    <th>designatio</th>
+                    <th>name</th>
+                    <th>section_id</th>
+                    <th>doc_id</th>
+                    <th>a_class</th>
+                    <th>purchased</th>
+                    <th>massa</th>
+                    <th>mu_id</th>
+                    <th>note</th>
+                    <th>litera</th>
+                    <th>author</th>
+                    <th>chkindate</th>
+                    <th>modifuser_id</th>
+                    <th>guid</th>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td><input name="art_id" value="{{dd.get('art_id')}}"></td>
+                    <td><input name="art_ver_id" value="{{dd.get('art_ver_id')}}"></td>
+                    <td><input name="designatio" value="{{dd.get('designatio')}}"></td>
+                    <td><input name="name" value="{{dd.get('name')}}"></td>
+                    <td><input name="section_id" value="{{dd.get('section_id')}}"></td>
+                    <td><input name="doc_id" value="{{dd.get('doc_id')}}"></td>
+                    <td><input name="a_class" value="{{dd.get('a_class')}}"></td>
+                    <td><input name="purchased" value="{{dd.get('purchased')}}"></td>
+                    <td><input name="massa" value="{{dd.get('massa')}}"></td>
+                    <td><input name="mu_id" value="{{dd.get('mu_id')}}"></td>
+                    <td><input name="note" value="{{dd.get('note')}}"></td>
+                    <td><input name="litera" value="{{dd.get('litera')}}"></td>
+                    <td><input name="author" value="{{dd.get('author')}}"></td>
+                    <td><input name="chkindate" value="{{dd.get('chkindate')}}"></td>
+                    <td><input name="modifuser_id" value="{{dd.get('modifuser_id')}}"></td>
+                    <td><input name="guid" value="{{dd.get('guid')}}"></td>
+                </tr>
+            </thead>
+
+            <tbody>
+                {%for res in results%}
+                <tr>
+                    <td><input type="button" name="{{res.art_id}}" value="+" onclick="sendPost(this)"></td>
+                    <td>{{res.art_id}}</td>
+                    <td>{{res.art_ver_id}}</td>
+                    <td>{{res.designatio}}</td>
+                    <td>{{res.name}}</td>
+                    <td>{{res.section_id}}</td>
+                    <td>{{res.doc_id}}</td>
+                    <td>{{res.a_class}}</td>
+                    <td>{{res.purchased}}</td>
+                    <td>{{res.massa}}</td>
+                    <td>{{res.mu_id}}</td>
+                    <td>{{res.note}}</td>
+                    <td>{{res.litera}}</td>
+                    <td>{{res.author}}</td>
+                    <td>{{res.chkindate}}</td>
+                    <td>{{res.modifuser_id}}</td>
+                    <td>{{res.guid}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+</div>
+
+<div style="text-align:right; margin-top:20px;">
+    {% if previous %}
+    <a href="{{previous}}">&#8592</a>
+    {% endif %}
+    {{params.get('offset')}} - {{(params.get('limit') + params.get('offset'), count) | min}} ({{count}})
+    {% if next %}
+    <a href="{{next}}">&#8594</a>
+    {% endif %}
+</div>
+{% endblock %}

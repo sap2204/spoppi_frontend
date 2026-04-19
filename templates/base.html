@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="/static/css/base.css"/>
+</head>
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <button class="toggle_btn" onclick="toggleMenu()" title="Свернуть меню">&#9776;</button>
+
+        <nav class="menu">
+            <a href="/article"
+               class="{% if active_page == 'article' %}active{% endif %}">
+                Article
+            </a>
+
+            <a href="/article/search_article"
+               class="{% if active_page == 'article_versions' %}active{% endif %}">
+                Article_versions
+            </a>
+
+            <a href="/article/show_template/journal"
+               class="{% if active_page == 'article_journal' %}active{% endif %}">
+                Article_journal
+            </a>
+
+            <a href="/duplicate/"
+               class="{% if active_page == 'duplicates' %}active{% endif %}">
+                Duplicates
+            </a>
+
+            <a href="/product"
+               class="{% if active_page == 'product' %}active{% endif %}">
+                Product
+            </a>
+
+            <a href="/user/user"
+               class="{% if active_page == 'users' %}active{% endif %}">
+                Users
+            </a>
+
+            <a href="/hierarchy"
+               class="{% if active_page == 'hierarchy' %}active{% endif %}">
+                Hierarchy
+            </a>
+
+             <a href="/logout"
+               class="{% if active_page == 'logout' %}active{% endif %}">
+                Logout
+            </a>
+        </nav>
+
+    </aside>
+
+    <main class="content">
+
+        <!-- Основной контент -->
+        {% block content %}
+
+        {% endblock %}
+
+        <!-- Блок ошибок -->
+        {% block error %}
+
+        {% if errors %}
+        <div class="error-container">
+            <div class="error-box">
+                <h3>Ошибка</h3>
+
+                    <p>{{ errors }}</p>
+
+            </div>
+        </div>
+        {% endif %}
+        {% endblock %}
+    </main>
+
+</div>
+<script src="/static/js/menu.js"></script>
+</body>
+</html>

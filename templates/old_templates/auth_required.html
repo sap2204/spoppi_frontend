@@ -1,0 +1,18 @@
+{% extends "head_template.html" %} {% block content %}
+{% block head %}
+{{ super() }}
+{% endblock %}
+<div id="product" class="w3-container">
+    <div class="row">
+        <h1 style="text-align: center;">
+            <b>
+                Сервис администрирования СПО ППИ
+            </b>
+        </h1>
+        <h3 style="text-align: center;">Необходима авторизация </h3>
+    </div>
+</div>
+{% block error %}
+{{ super() }}
+{% endblock %}
+{% endblock %}

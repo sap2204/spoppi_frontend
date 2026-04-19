@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 >
+    Поиск версий объекта
+</h2>
+
+<form action="/article/versions" method="get" style="margin-top: 40px;">
+    <label style="text-align: center"> Введите art_id:</label>
+    <input type="text" name="art_id" required>
+    <button type="submit">Показать версии объекта</button>
+
+</form>
+{% endblock %}

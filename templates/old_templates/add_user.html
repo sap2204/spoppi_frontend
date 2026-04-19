@@ -1,0 +1,76 @@
+{% extends "head_template.html" %} {% block content %}
+<script>
+    function sendPost() {
+        login = document.getElementById("login").value
+        username = document.getElementById("username").value
+        password = document.getElementById("password").value
+        shop = document.getElementById("shop").value
+        fetch('http://10.97.0.13:8001/api/user', {
+    method: 'post',
+    mode: 'cors',
+    headers: {'Content-Type': 'application/json', 'Authorization': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyIxIjoyfQ.LglI-y7FmsJIp9ajDBueyLP-N4mIExVaj011VJ_p8_Y', 'Access-Control-Allow-Origin': '10.97.0.13:8001'},
+    body: JSON.stringify({
+      "login" : login,
+      "username" : username,
+      "password" : password,
+      "shop" : shop
+    }),
+})
+
+    }
+</script>
+{% block head %}
+{{ super() }}
+{% endblock %}
+<div style="text-align: left;" id="product" class="w3-container">
+    <div class="row">
+        <h1 style="text-align: center;">
+            <b>
+                Добавление пользователя в БД СПО ППИ
+            </b>
+        </h1>
+
+        <form action="" method="get">
+            <div>
+                <label>Логин</label>
+                <input name="login" id="login">
+            </div>
+            <div>
+                <label>ФИО</label>
+                <input name="username" id="username">
+            </div>
+            <div>
+                <label>Пароль</label>
+                <input name="password" value="12345" id="password">
+            </div>
+            <div>
+                <label>Подразделение</label>
+                <select class="browser-default" name="shop" id="shop">
+                    <option value="725">Общая группа пользователей (просмотр информации)</option>
+                    <option value="712">Группа руководителей</option>
+                    <option value="75">Отдел закупок (отд. 95)</option>
+                    <option value="71">Склад ПКИ (отд. 71)</option>
+                    <option value="73">ОТК (отд. 74)</option>
+                    <option value="37">ПЭО (отд. 84)</option>
+                    <option value="711">ПДО (отд. 92)</option>
+                    <option value="36">СГД (отд. 67)</option>
+                    <option value="53">Сбыт (отд. 72)</option>
+                    <option value="38">ПДБ (отд. 67)</option>
+                    <option value="35">ПДБ (отд. 64)</option>
+                    <option value="869">ФО (отд. 94)</option>
+                    <option value="27">Просмотр аналогов/доп замен (отд. 83, 86)</option>
+                    <option value="39">ОТК (мех.) (отд. 74)</option>
+                    <option value="3">Полный доступ (отд. 51, 52)</option>
+                </select>
+            </div>
+            <div style="margin-top:10px">
+            <button class="btn waves-effect indigo darken-2 waves-light" type="button" onclick="sendPost();">Зарегистрировать</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% block error %}
+{{ super() }}
+{% endblock %}
+{% endblock %}

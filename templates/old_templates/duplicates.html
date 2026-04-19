@@ -1,0 +1,104 @@
+{% extends "head_template.html" %} {% block content %}
+{% block head %}
+{{ super() }}
+{% endblock %}
+<div style="text-align: left;" id="product" class="w3-container">
+    <div class="row">
+        <h1 style="text-align: center;">
+            <b>
+                Номенклатура изделий
+            </b>
+        </h1>
+
+        <form action="" method="get">
+            <button>Найти</button>
+            <table id="table" class="table striped collection centered" style="width:100%">
+                <thead>
+                <tr>
+                    <th class="collection">id_prod</th>
+                    <th class="collection">name</th>
+                    <th class="collection">designation</th>
+                    <th class="collection">type_prod</th>
+                    <th class="collection">id_art</th>
+                    <th class="collection">version_prod</th>
+                    <th class="collection">imbase_key</th>
+                    <th class="collection">rasc</th>
+                    <th class="collection">shop_m</th>
+                    <th class="collection">shop_g</th>
+                    <th class="collection">area_m</th>
+                    <th class="collection">purchased</th>
+                </tr>
+                <tr>
+                    <th class="collection"><input name="id_prod" value="{{dd.get('id_prod')}}"></th>
+                    <th class="collection"><input name="name" value="{{dd.get('name')}}"></th>
+                    <th class="collection"><input name="designation" value="{{dd.get('designation')}}"></th>
+                    <th class="collection"><input name="type_prod" value="{{dd.get('type_prod')}}"></th>
+                    <th class="collection"><input name="id_art" value="{{dd.get('id_art')}}"></th>
+                    <th class="collection"><input name="version_prod" value="{{dd.get('version_prod')}}"></th>
+                    <th class="collection"><input name="imbase_key" value="{{dd.get('imbase_key')}}"></th>
+                    <th class="collection"><input name="rasc" value="{{dd.get('rasc')}}"></th>
+                    <th class="collection"><input name="shop_m" value="{{dd.get('shop_m')}}"></th>
+                    <th class="collection"><input name="shop_g" value="{{dd.get('shop_g')}}"></th>
+                    <th class="collection"><input name="area_m" value="{{dd.get('area_m')}}"></th>
+                    <th class="collection"><input name="purchased" value="{{dd.get('purchased')}}"></th>
+                </tr>
+                </thead>
+                {%for res in results%}
+                <tbody>
+                <tr class="white">
+                    <td ></td>
+                </tr>
+                <tr class="hoverable">
+                    <td class="collection">{{res.id_prod}}</td>
+                    <td class="collection">{{res.name}}</td>
+                    <td class="collection">{{res.designation}}</td>
+                    <td class="collection">{{res.type_prod}}</td>
+                    <td class="collection">{{res.id_art}}</td>
+                    <td class="collection">{{res.version_prod}}</td>
+                    <td class="collection">{{res.imbase_key}}</td>
+                    <td class="collection">{{res.rasc}}</td>
+                    <td class="collection">{{res.shop_m}}</td>
+                    <td class="collection">{{res.shop_g}}</td>
+                    <td class="collection">{{res.area_m}}</td>
+                    <td class="collection">{{res.purchased}}</td>
+                </tr>
+                <tr class="hoverable">
+                    <td class="collection">{{res.id_prod_d}}</td>
+                    <td class="collection">{{res.name_d}}</td>
+                    <td class="collection">{{res.designation_d}}</td>
+                    <td class="collection">{{res.type_prod_d}}</td>
+                    <td class="collection">{{res.id_art_d}}</td>
+                    <td class="collection">{{res.version_prod_d}}</td>
+                    <td class="collection">{{res.imbase_key_d}}</td>
+                    <td class="collection">{{res.rasc_d}}</td>
+                    <td class="collection">{{res.shop_m_d}}</td>
+                    <td class="collection">{{res.shop_g_d}}</td>
+                    <td class="collection">{{res.area_m_d}}</td>
+                    <td class="collection">{{res.purchased_d}}</td>
+                </tr>
+                <tr class="white">
+                    <td ></td>
+                </tr>
+                </tbody>
+                {% endfor %}
+            </table>
+        </form>
+        <div align="right" class="w3-container">
+            <p>
+                {% if previous %}
+                <a href="{{previous}}" style="border-width:2px;border-style:solid;padding:0.5em"><</a>
+                {% endif %}
+                {{params.get('offset')}} - {{(params.get('limit') + params.get('offset'), count) | min}} ({{count}})
+                {% if next %}
+                <a href="{{next}}" style="border-width:2px;border-style:solid;padding:0.5em">></a>
+                {% endif %}
+            </p>
+        </div>
+
+    </div>
+
+</div>
+{% block error %}
+{{ super() }}
+{% endblock %}
+{% endblock %}

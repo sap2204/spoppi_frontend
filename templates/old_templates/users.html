@@ -1,0 +1,48 @@
+{% extends "head_template.html" %} {% block content %}
+
+<div id="article" class="w3-container">
+    <div class="row" style="overflow-x:scroll">
+        <h1 style="text-align: center;">
+            <b>
+                Список пользователей СПО ППИ
+            </b>
+        </h1>
+        <form action="" method="get">
+            <button type="submit" name="find">Найти</button>
+            <table id="table" class="table striped collection centered" style="width:100%">
+                <thead>
+                <tr>
+                    <th class="collection">id_user</th>
+                    <th class="collection">login</th>
+                    <th class="collection">name</th>
+                    <th class="collection">id_shop</th>
+                </tr>
+                <tr>
+                    <th class="collection"><input name="id_user" value="{{dd.get('id_user')}}"></th>
+                    <th class="collection"><input name="login" value="{{dd.get('login')}}"></th>
+                    <th class="collection"><input name="name" value="{{dd.get('name')}}"></th>
+                    <th class="collection"><input name="id_shop" value="{{dd.get('id_shop')}}"></th>
+                </tr>
+
+                </thead>
+            </table>
+        </form>
+        <div align="right" class="w3-container">
+            <p>
+                {% if previous %}
+                <a href="{{previous}}" style="border-width:2px;border-style:solid;padding:0.5em"><</a>
+                {% endif %}
+                {{params.get('offset')}} - {{(params.get('limit') + params.get('offset'), count) | min}} ({{count}})
+                {% if next %}
+                <a href="{{next}}" style="border-width:2px;border-style:solid;padding:0.5em">></a>
+                {% endif %}
+            </p>
+        </div>
+
+    </div>
+
+</div>
+{% block error %}
+{{ super() }}
+{% endblock %}
+{% endblock %}

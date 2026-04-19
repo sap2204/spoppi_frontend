@@ -1,0 +1,22 @@
+{
+  "app": {
+    "DEBUG": 1,
+    "APP_HOST": "0.0.0.0",
+    "APP_PORT": 7000,
+    "APP_NAME": "",
+    "APP_VERSION": "",
+    "SECRET_KEY_FOR_SESSION": ""
+  },
+  "urls": {
+    "products": "",
+    "articles": "",
+    "users": ""
+  },
+  "oauth": {
+    "middleware_access_enabled": true,
+    "secret_key": "",
+    "provider": "",
+    "audience": "",
+    "issuer": ""
+  }
+}

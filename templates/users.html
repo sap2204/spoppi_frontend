@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 style=
+            "position: fixed;
+            left: 50%;
+            transform: translatex(-50%);
+            top: 0px;">
+    Список пользователей СПО ППИ
+</h2>
+
+<div class="table-container">
+    <form method="get">
+        <button type="submit" name="find">Найти</button>
+        <table>
+            <thead>
+            <tr>
+                    <th class="collection">id_user</th>
+                    <th class="collection">login</th>
+                    <th class="collection">name</th>
+                    <th class="collection">id_shop</th>
+                </tr>
+                <tr>
+                    <th class="collection"><input name="id_user" value="{{dd.get('id_user')}}"></th>
+                    <th class="collection"><input name="login" value="{{dd.get('login')}}"></th>
+                    <th class="collection"><input name="name" value="{{dd.get('name')}}"></th>
+                    <th class="collection"><input name="id_shop" value="{{dd.get('id_shop')}}"></th>
+                </tr>
+
+                </thead>
+            </table>
+        </form>
+</div>
+
+<div style="text-align:right; margin-top:20px;">
+    {% if previous %}
+    <a href="{{previous}}">&#8592</a>
+    {% endif %}
+    {{params.get('offset')}} - {{(params.get('limit') + params.get('offset'), count) | min}} ({{count}})
+    {% if next %}
+    <a href="{{next}}">&#8594</a>
+    {% endif %}
+</div>
+
+
+{% endblock %}

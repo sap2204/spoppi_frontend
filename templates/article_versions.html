@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Функция для разворачивания версий объекта по нажатию кнопки
+<script>
+    function toggleVersions() {
+        const versions = document.getElementById("versions");
+        const btn = document.getElementById("toggle-btn");
+        if (versions.style.display === "none") {
+            versions.style.display = "block";
+            btn.innerText = "-";
+            } else {
+            versions.style.display = "none";
+            btn.innerText = "+";
+            }
+    }
+</script>
+-->
+
+<h2>Карточка объекта</h2>
+
+<div class="table-container">
+    <table>
+            <thead>
+                <tr>
+                    <th>art_id</th>
+                    <th>art_ver_id</th>
+                    <th>designatio</th>
+                    <th>name</th>
+                    <th>section_id</th>
+                    <th>doc_id</th>
+                    <th>a_class</th>
+                    <th>purchased</th>
+                    <th>massa</th>
+                    <th>mu_id</th>
+                    <th>note</th>
+                    <th>litera</th>
+                    <th>author</th>
+                    <th>chkindate</th>
+                    <th>modifuser_id</th>
+                    <th>guid</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>{{article.art_id}}</td>
+                    <td>{{article.art_ver_id}}</td>
+                    <td>{{article.designatio}}</td>
+                    <td>{{article.name}}</td>
+                    <td>{{article.section_id}}</td>
+                    <td>{{article.doc_id}}</td>
+                    <td>{{article.a_class}}</td>
+                    <td>{{article.purchased}}</td>
+                    <td>{{article.massa}}</td>
+                    <td>{{article.mu_id}}</td>
+                    <td>{{article.note}}</td>
+                    <td>{{article.litera}}</td>
+                    <td>{{article.author}}</td>
+                    <td>{{article.chkindate}}</td>
+                    <td>{{article.modifuser_id}}</td>
+                    <td>{{article.guid}}</td>
+                </tr>
+            </tbody>
+    </table>
+</div>
+
+<!-- Кнопка, по которой показываются версии объекта и скрываются
+        <button onclick="toggleVersions()" id="toggle-btn"
+        style="padding: 10px 10px; font-size: 24px; width: 50px; height: 50px">
+            +
+        </button>
+-->
+
+<h2>Версии объекта</h2>
+
+        <div id="versions">
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>name</th>
+                        <th>vart_id</th>
+                        <th>art_id</th>
+                        <th>designatio</th>
+                        <th>litera</th>
+                        <th>startdate</th>
+                        <th>modifdate</th>
+                        <th>enddate</th>
+                        <th>chkindate</th>
+                        <th>prev_art_ver_id</th>
+                        <th>vart_type</th>
+                        <th>v_flag</th>
+                        <th>applicability</th>
+                        <th>author</th>
+                        <th>modifuser_id</th>
+                        <th>serial_no</th>
+                        <th>set_no</th>
+                    </tr>
+
+                    {% for v in versions %}
+                    <tr>
+                        <td>{{ v.name }}</td>
+                        <td>{{ v.vart_id }}</td>
+                        <td>{{ v.art_id }}</td>
+                        <td>{{ v.designatio }}</td>
+                        <td>{{ v.litera }}</td>
+                        <td>{{ v.startdate }}</td>
+                        <td>{{ v.modifdate }}</td>
+                        <td>{{ v.enddate }}</td>
+                        <td>{{ v.chkindate }}</td>
+                        <td>{{ v.prev_art_ver_id }}</td>
+                        <td>{{ v.vart_type }}</td>
+                        <td>{{ v.v_flag }}</td>
+                        <td>{{ v.applicability }}</td>
+                        <td>{{ v.author }}</td>
+                        <td>{{ v.modifuser_id }}</td>
+                        <td>{{ v.serial_no }}</td>
+                        <td>{{ v.set_no }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+{% endblock %}

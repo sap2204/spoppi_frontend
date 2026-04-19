@@ -1,0 +1,115 @@
+{% extends "head_template.html" %} {% block content %}
+<script>
+    function sendPost(ths) {
+        art_id = ths.name
+        fetch('http://10.97.0.13:7000/api/article/journal', {
+    method: 'post',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      "art_id" : art_id
+    }),
+})
+
+    }
+</script>
+{% block head %}
+{{ super() }}
+{% endblock %}
+<div style="text-align: left;" id="article" class="w3-container">
+    <div class="row" style="overflow-x:scroll">
+        <h1 style="text-align: center;">
+            <b>
+                Номенклатура изделий
+            </b>
+        </h1>
+
+        <form action="" method="get">
+            <button type="submit" name="find">Найти</button>
+            <table id="table" class="table striped collection centered" style="width:100%">
+                <thead>
+                <tr>
+                    <th class="collection">Добавить запись в журнал БД</th>
+                    <th class="collection">art_id</th>
+                    <th class="collection">art_ver_id</th>
+                    <th class="collection">designatio</th>
+                    <th class="collection">name</th>
+                    <th class="collection">section_id</th>
+                    <th class="collection">doc_id</th>
+                    <th class="collection">a_class</th>
+                    <th class="collection">purchased</th>
+                    <th class="collection">massa</th>
+                    <th class="collection">mu_id</th>
+                    <th class="collection">note</th>
+                    <th class="collection">litera</th>
+                    <th class="collection">author</th>
+                    <th class="collection">chkindate</th>
+                    <th class="collection">modifuser_id</th>
+                    <th class="collection">guid</th>
+                </tr>
+                <tr>
+                    <th class="collection"></th>
+                    <th class="collection"><input name="art_id" value="{{dd.get('art_id')}}"></th>
+                    <th class="collection"><input name="art_ver_id" value="{{dd.get('art_ver_id')}}"></th>
+                    <th class="collection"><input name="designatio" value="{{dd.get('designatio')}}"></th>
+                    <th class="collection"><input name="name" value="{{dd.get('name')}}"></th>
+                    <th class="collection"><input name="section_id" value="{{dd.get('section_id')}}"></th>
+                    <th class="collection"><input name="doc_id" value="{{dd.get('doc_id')}}"></th>
+                    <th class="collection"><input name="a_class" value="{{dd.get('a_class')}}"></th>
+                    <th class="collection"><input name="purchased" value="{{dd.get('purchased')}}"></th>
+                    <th class="collection"><input name="massa" value="{{dd.get('massa')}}"></th>
+                    <th class="collection"><input name="mu_id" value="{{dd.get('mu_id')}}"></th>
+                    <th class="collection"><input name="note" value="{{dd.get('note')}}"></th>
+                    <th class="collection"><input name="litera" value="{{dd.get('litera')}}"></th>
+                    <th class="collection"><input name="author" value="{{dd.get('author')}}"></th>
+                    <th class="collection"><input name="chkindate" value="{{dd.get('chkindate')}}"></th>
+                    <th class="collection"><input name="modifuser_id" value="{{dd.get('modifuser_id')}}"></th>
+                    <th class="collection"><input name="guid" value="{{dd.get('guid')}}"></th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+                {%for res in results%}
+                <tr class="hoverable">
+                    <td class="collection"><input formaction="#" name={{res.art_id}} type="button" value="+" onclick="sendPost(this);"></td>
+                    <td class="collection">{{res.art_id}}</td>
+                    <td class="collection">{{res.art_ver_id}}</td>
+                    <td class="collection">{{res.designatio}}</td>
+                    <td class="collection">{{res.name}}</td>
+                    <td class="collection">{{res.section_id}}</td>
+                    <td class="collection">{{res.doc_id}}</td>
+                    <td class="collection">{{res.a_class}}</td>
+                    <td class="collection">{{res.purchased}}</td>
+                    <td class="collection">{{res.massa}}</td>
+                    <td class="collection">{{res.mu_id}}</td>
+                    <td class="collection">{{res.note}}</td>
+                    <td class="collection">{{res.litera}}</td>
+                    <td class="collection">{{res.author}}</td>
+                    <td class="collection">{{res.chkindate}}</td>
+                    <td class="collection">{{res.modifuser_id}}</td>
+                    <td class="collection">{{res.guid}}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+
+            </table>
+        </form>
+        <div align="right" class="w3-container">
+            <p>
+                {% if previous %}
+                <a href="{{previous}}" style="border-width:2px;border-style:solid;padding:0.5em"><</a>
+                {% endif %}
+                {{params.get('offset')}} - {{(params.get('limit') + params.get('offset'), count) | min}} ({{count}})
+                {% if next %}
+                <a href="{{next}}" style="border-width:2px;border-style:solid;padding:0.5em">></a>
+                {% endif %}
+            </p>
+        </div>
+
+    </div>
+
+</div>
+{% block error %}
+{{ super() }}
+{% endblock %}
+{% endblock %}
